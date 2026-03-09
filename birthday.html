@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+text-align:center;
+background:linear-gradient(120deg,#ff758c,#ff7eb3);
+color:white;
+overflow-x:hidden;
+}
+
+/* container */
+
+.container{
+padding:30px 20px;
+max-width:600px;
+margin:auto;
+}
+
+/* title */
+
+h1{
+font-size:38px;
+}
+
+/* cake */
+
+.cake{
+font-size:90px;
+margin:10px 0;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+100%{transform:translateY(0);}
+}
+
+/* gift button */
+
+.gift-btn{
+background:white;
+color:#ff4b7d;
+border:none;
+padding:15px 30px;
+font-size:18px;
+border-radius:30px;
+cursor:pointer;
+margin-top:20px;
+}
+
+/* letter box */
+
+.letter{
+display:none;
+background:white;
+color:#333;
+padding:25px;
+border-radius:15px;
+margin-top:20px;
+line-height:1.6;
+animation:fade 1.5s;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+/* floating hearts */
+
+.heart{
+position:fixed;
+bottom:-10px;
+font-size:22px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎉 Happy Birthday My Love 🎉</h1>
+
+<div class="cake">🎂</div>
+
+<p>
+Today is a very special day...  
+because the most amazing person in my life was born. ❤️
+</p>
+
+<button class="gift-btn" onclick="openLetter()">Open Your Surprise Gift 🎁</button>
+
+<div class="letter" id="letter">
+
+💌 **My Love Letter To You**
+
+Happy Birthday, my love.
+
+You are not just my boyfriend…  
+You are my happiness, my comfort, and my favorite person in the world.
+
+Every moment with you feels like a beautiful dream.  
+Your smile makes my day brighter and your love makes my life complete.
+
+On your special day, I just want to promise you one thing:
+
+No matter where life takes us,  
+no matter what happens,  
+I will always stand beside you, support you, and love you with all my heart.
+
+You are my greatest gift in life.
+
+Happy Birthday once again, my love. ❤️
+
+Forever yours 💖
+
+</div>
+
+</div>
+
+<script>
+
+/* open letter */
+
+function openLetter(){
+
+document.getElementById("letter").style.display="block";
+
+confetti({
+particleCount:200,
+spread:120
+});
+
+}
+
+/* floating hearts */
+
+function heart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+heart.style.animationDuration=(Math.random()*3+4)+"s";
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove();},6000);
+}
+
+setInterval(heart,500);
+
+</script>
+
+</body>
+</html>
